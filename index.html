@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slugsmith - clean URL slugs from any title</title>
+<meta property="og:site_name" content="Slugsmith">
+<meta property="og:title" content="Slugsmith - clean URL slugs from any title">
+<meta name="description" content="Slugsmith is a tiny offline command-line tool that turns titles in any language into short, readable URL slugs.">
+<style>
+  body { font: 17px/1.6 system-ui, sans-serif; max-width: 44rem; margin: 3rem auto; padding: 0 1rem; color: #222; background: #fff; }
+  code, pre { font-family: ui-monospace, monospace; background: #f3f3f3; border-radius: 4px; }
+  pre { padding: .8rem 1rem; overflow-x: auto; }
+  footer { margin-top: 3rem; font-size: 14px; color: #666; }
+</style>
+</head>
+<body>
+<h1>Slugsmith</h1>
+<p>Slugsmith is a tiny command-line tool that turns titles into short, readable URL slugs. It works offline, has no dependencies and handles Cyrillic, Greek and accented Latin text by transliterating it instead of dropping letters.</p>
+<pre>$ slugsmith "Привет, мир: 10 советов"
+privet-mir-10-sovetov
+
+$ slugsmith --max 24 "Crème brûlée for beginners and experts"
+creme-brulee-for</pre>
+<h2>Why</h2>
+<p>Most slug helpers either strip every non-ASCII letter or pull in a large Unicode library. Slugsmith keeps a small transliteration table, cuts slugs on word boundaries and never leaves a trailing dash, so links stay readable when you paste them into a chat or a changelog.</p>
+<h2>Features</h2>
+<ul>
+  <li>Transliteration for Russian, Ukrainian, Bulgarian, Serbian, Greek and Western European letters.</li>
+  <li><code>--max N</code> cuts on a word boundary, not in the middle of a word.</li>
+  <li><code>--sep _</code> for underscores, <code>--keep-case</code> to keep capitals.</li>
+  <li>Reads lines from stdin, so it fits shell pipelines and build scripts.</li>
+</ul>
+<p>Slugsmith runs on Linux, macOS and Windows. It is free and open source under the MIT license.</p>
+<footer>This page is the site of a small demo project.</footer>
+</body>
+</html>
